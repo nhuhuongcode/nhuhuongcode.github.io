@@ -312,6 +312,78 @@
       }
     }
 
+    .nav-dd {
+      position: relative
+    }
+
+    .nav-dd-btn {
+      font: inherit;
+      font-size: .9rem;
+      color: var(--muted);
+      background: none;
+      border: 0;
+      padding: 8px 13px;
+      border-radius: 99px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color .25s, background .25s
+    }
+
+    .nav-dd-btn:hover,
+    .nav-dd.open .nav-dd-btn {
+      color: var(--text);
+      background: var(--surface-2)
+    }
+
+    .nav-dd-car {
+      font-size: .7rem;
+      transition: transform .25s var(--ease)
+    }
+
+    .nav-dd.open .nav-dd-car {
+      transform: rotate(180deg)
+    }
+
+    .nav-dd-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 230px;
+      padding: 6px;
+      border-radius: var(--r-md);
+      background: rgba(13, 13, 20, .96);
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: opacity .2s, transform .2s var(--ease), visibility .2s
+    }
+
+    .nav-dd.open .nav-dd-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: none
+    }
+
+    .nav-links .nav-dd-menu a {
+      display: block !important;
+      border-radius: var(--r-sm);
+      padding: 10px 12px;
+      color: var(--text)
+    }
+
+    .nav-dd-menu small {
+      display: block;
+      color: var(--dim);
+      font-size: .78rem;
+      margin-top: 2px
+    }
+
     /* ============================================================
    HERO
    ============================================================ */
@@ -1303,6 +1375,12 @@
       <nav class="nav-links">
         <a href="#projects">Dự án</a>
         <a href="#about">Về tôi</a>
+        <div class="nav-dd" id="navKnow">
+          <button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="navKnowMenu">Knowledge <span class="nav-dd-car" aria-hidden="true">▾</span></button>
+          <div class="nav-dd-menu" id="navKnowMenu">
+            <a href="/excel/">Excel <small>Cẩm nang cho Digital Marketing</small></a>
+          </div>
+        </div>
         <a href="#contact" class="nav-cta">Liên hệ</a>
       </nav>
     </div>
@@ -1763,6 +1841,20 @@
     }
     addEventListener("scroll", onScroll, { passive: true });
     onScroll();
+  </script>
+  <script>
+    (function () {
+      var dd = document.getElementById('navKnow'), btn = dd.querySelector('.nav-dd-btn');
+      function set(o) { dd.classList.toggle('open', o); btn.setAttribute('aria-expanded', o) }
+      var hover = matchMedia('(hover:hover)').matches;
+      btn.addEventListener('click', function (e) { e.stopPropagation(); set(hover ? true : !dd.classList.contains('open')) });
+      if (hover) {
+        dd.addEventListener('mouseenter', function () { set(true) });
+        dd.addEventListener('mouseleave', function () { set(false) });
+      }
+      document.addEventListener('click', function (e) { if (!dd.contains(e.target)) set(false) });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false) } });
+    })();
   </script>
 </body>
 
