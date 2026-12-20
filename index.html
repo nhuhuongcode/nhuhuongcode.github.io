@@ -902,6 +902,11 @@
       color: #9beaf7
     }
 
+    .kind.iot {
+      background: rgba(244, 114, 182, .24);
+      color: #fbb6d9
+    }
+
     .status {
       padding: 5px 11px;
       border-radius: 99px;
@@ -1483,8 +1488,8 @@
       ],
 
       stats: [
-        { n: 5, suffix: "", label: "Dự án" },
-        { n: 3, suffix: "", label: "Nền tảng" },
+        { n: 6, suffix: "", label: "Dự án" },
+        { n: 4, suffix: "", label: "Nền tảng" },
         { n: 100, suffix: "%", label: "Tự tay xây" }
       ],
 
@@ -1505,6 +1510,33 @@
     };
 
     const PROJECTS = [
+      /* ---------------------------------------------------------------
+         IOT — Robot RuView
+         --------------------------------------------------------------- */
+      {
+        id: "robot-ruview",
+        kind: "iot",
+        title: "Robot RuView",
+        status: { type: "test", text: "Đang hoàn thiện" },
+        tagline: "Robot để bàn tự nhận ra có người đến bằng sóng WiFi và radar mmWave, mở mắt trên màn OLED và chào bằng giọng tiếng Việt.",
+        thumb: null,
+        ph: { icon: "🤖", from: "#f472b6", to: "#22d3ee", bars: false },
+        shot: null,
+        techs: ["ESP32", "C++ / PlatformIO", "WiFi CSI", "Radar mmWave", "Web Bluetooth", "GitHub Pages"],
+        role: "Tự làm toàn bộ: chọn linh kiện và nối dây, vá firmware RuView để chuyển dữ liệu cảm biến sang bộ não, viết firmware bộ não, thiết kế biểu cảm mắt và trang cấu hình.",
+        problem: "Một robot nhỏ trên bàn cần tự biết khi có người lại gần để chào hỏi, không cần bấm nút và không dùng camera.",
+        features: [
+          "<strong>Nhận biết người không cần camera</strong> — kết hợp WiFi CSI (RuView trên ESP32-S3) với radar mmWave 24 GHz Rd-03 để biết người đang ở xa hay đã lại gần.",
+          "<strong>Biểu cảm mắt trên OLED</strong> — sáu biểu cảm: buồn ngủ, bình thường, tò mò, vui, buồn, mất tín hiệu; mắt chớp và đảo liên tục, tự mờ rồi tắt khi không có ai.",
+          "<strong>Chào và tạm biệt bằng giọng tiếng Việt</strong> qua DFPlayer, phản hồi khi được chạm vào cảm biến TTP223.",
+          "<strong>Cấu hình trên trình duyệt</strong> — kết nối Bluetooth, nhập mã 6 số hiện trên màn robot, cấp WiFi và chỉnh hành vi, hình dạng mắt mà không cần nạp lại firmware.",
+          "<strong>Cập nhật firmware qua WiFi</strong> — robot tự tải bản mới và kiểm tra SHA-256 trước khi chạy."
+        ],
+        result: "Robot đã chạy trọn chu trình: thấy người thì mở mắt, lại gần thì chào, rời đi thì tạm biệt. Trang cấu hình qua Bluetooth và cập nhật qua WiFi đang được hoàn thiện.",
+        note: "Trang cấu hình đang được xây dựng; firmware hỗ trợ kết nối Bluetooth sẽ phát hành sau khi thử xong trên mạch.",
+        links: [{ label: "Trang cấu hình", href: "https://nhuhuongcode.github.io/robot/" }]
+      },
+
       /* ---------------------------------------------------------------
          WEB 1 — Quỹ CLB Cầu lông
          --------------------------------------------------------------- */
@@ -1646,7 +1678,7 @@
        Phần dưới là code chạy trang, thường không cần đụng tới.
        ================================================================== */
 
-    const KIND_LABEL = { web: "Web", app: "App", dashboard: "Dashboard" };
+    const KIND_LABEL = { web: "Web", app: "App", dashboard: "Dashboard", iot: "IoT" };
     const $ = (s, r = document) => r.querySelector(s);
     const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -1695,7 +1727,7 @@
     /* ---------- Filters + cards ---------- */
     const counts = { all: PROJECTS.length };
     PROJECTS.forEach(p => counts[p.kind] = (counts[p.kind] || 0) + 1);
-    const FILTERS = [["all", "Tất cả"], ["web", "Web"], ["app", "App"], ["dashboard", "Dashboard"]]
+    const FILTERS = [["all", "Tất cả"], ["web", "Web"], ["app", "App"], ["dashboard", "Dashboard"], ["iot", "IoT"]]
       .filter(([k]) => k === "all" || counts[k]);
 
     $("#filters").innerHTML = FILTERS.map(([k, l], i) =>
